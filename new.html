@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 330px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      z-index: 1;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #d6336c;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 5px;
+      position: relative;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #f1f1f1;
+    }
+
+    /* ❤️ Floating hearts animation */
+    .heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 3s linear infinite;
+      border-radius: 3px;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -7.5px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 7.5px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity:1; }
+      100% { transform: translateY(-200px) rotate(45deg); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 BACKGROUND MUSIC: Romantic song starting at 0:22 -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3#t=22" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <!-- 📸 REPLACE THIS IMAGE WITH YOUR PHOTO -->
+    <img src="https://via.placeholder.com/300x180.png?text=Us+%F0%9F%92%95" alt="Our Photo">
+
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <p>
+      Hi Love, this isn’t really a question, more of an invitation.<br>
+      On Valentine’s Day, I want to choose you — and I’m hoping you’ll choose me too.
+    </p>
+
+    <button id="yes" onclick="yesClicked()">Yes 💘</button>
+    <button id="no" onmouseover="moveNo()" onclick="changeNoText()">No 😭</button>
+  </div>
+
+  <script>
+    let noClicks = 0;
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 250 - 125;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function changeNoText() {
+      const noBtn = document.getElementById("no");
+      noClicks++;
+
+      if (noClicks === 1) {
+        noBtn.innerText = "Are you sure? 😢";
+      } else {
+        noBtn.innerText = "You can’t say no 😝";
+      }
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          flex-direction:column;
+          background:white;
+          font-family:Arial;
+          text-align:center;
+          position: relative;
+        ">
+          <h1 style="color:#d6336c;">Officially locked in then 💖</h1>
+          <p style="max-width:300px;">
+            Can’t wait… it’s going to be special ✨
+          </p>
+          <!-- 🐻 CUTE BEAR GIF -->
+          <img src="https://media.giphy.com/media/7vdZWm9lL82ru/giphy.gif" 
+               alt="Cute Bear Hugging" 
+               style="width:200px; margin-top:20px; border-radius:15px;">
+        </div>
+      `;
+
+      // Add floating hearts
+      for(let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
